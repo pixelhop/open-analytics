@@ -9,7 +9,7 @@ import { dashboardPageTitle } from "@/lib/page-title";
 /** The root secret (src/lib/secrets.ts); required in everyapp.config.ts. */
 const SECRET_NAME = "MAIN_SECRET";
 /** The app's id in everyapp.config.ts, so the command runs from anywhere. */
-const APP_ID = "analytics";
+const APP_ID = "oa";
 const SET_COMMAND = `pnpm everyapp secret set ${SECRET_NAME} --app ${APP_ID}`;
 const GENERATE_COMMAND = "openssl rand -base64 32";
 const DEV_COMMAND = "everyapp dev";

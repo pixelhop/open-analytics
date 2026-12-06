@@ -7,7 +7,12 @@
  * file.
  */
 export default {
-  id: "analytics",
+  // Pixelhop fork: a neutral id, so the tracker isn't served from
+  // analytics.<domain>, which generic blocklist rules (EasyPrivacy
+  // `://analytics.*/collect`) block. previousIds keeps the installed app's
+  // data and the old hostname working.
+  id: "oa",
+  previousIds: ["analytics"],
   name: "OpenAnalytics",
   description: "Privacy-friendly web analytics for your organization's sites.",
   icon: "/everyapp-icon.svg",
