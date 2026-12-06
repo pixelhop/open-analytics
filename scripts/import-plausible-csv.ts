@@ -250,6 +250,10 @@ class DimensionRows {
     value: string,
     counts: DimensionCounts,
   ): void {
+    // Bot probes put NUL and other control characters in paths; D1 and
+    // SQLite reject them in SQL text, so they're dropped before keying.
+    // eslint-disable-next-line no-control-regex
+    value = value.replace(/[\u0000-\u001f\u007f]/g, "");
     const key = `${dimension}\u0000${day}\u0000${value}`;
     const row = this.rows.get(key) ?? {
       dimension,
